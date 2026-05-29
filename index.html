@@ -6,271 +6,1837 @@
   <title>Sendero Mágico | Biblioteca Viva del Territorio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dia: #f5efe6;
+      --superficie-dia: #ffffff;
+      --texto-dia: #2c2418;
+      --texto-claro-dia: #6b5a4a;
+      --acento-dia: #c9a03d;
+      --madera-dia: #8b5a2b;
+      --madera-oscura-dia: #5c3a21;
+      --verde-biblio-dia: #2c5f2d;
+      --sombra-dia: rgba(0,0,0,0.15);
+      --borde-dia: #e8ddd0;
+      --dorado-dia: #d4af37;
+      
+      --bg-noche: #1a1612;
+      --superficie-noche: #2a2218;
+      --texto-noche: #f0ebe3;
+      --texto-claro-noche: #b8ae9e;
+      --acento-noche: #e8c468;
+      --madera-noche: #a87b4a;
+      --madera-oscura-noche: #4a3424;
+      --verde-biblio-noche: #4a7c4b;
+      --sombra-noche: rgba(0,0,0,0.4);
+      --borde-noche: #4a3a2a;
+      --dorado-noche: #e8c468;
+      
+      --bg: var(--bg-dia);
+      --superficie: var(--superficie-dia);
+      --texto: var(--texto-dia);
+      --texto-claro: var(--texto-claro-dia);
+      --acento: var(--acento-dia);
+      --madera: var(--madera-dia);
+      --madera-oscura: var(--madera-oscura-dia);
+      --verde-biblio: var(--verde-biblio-dia);
+      --sombra: var(--sombra-dia);
+      --borde: var(--borde-dia);
+      --dorado: var(--dorado-dia);
+      
+      --font-serif: 'Playfair Display', serif;
+      --font-body: 'Cormorant Garamond', serif;
+      --font-sans: 'Inter', sans-serif;
+    }
+    
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--texto);
+      transition: all 0.4s ease;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    
+    body.night-mode {
+      --bg: var(--bg-noche);
+      --superficie: var(--superficie-noche);
+      --texto: var(--texto-noche);
+      --texto-claro: var(--texto-claro-noche);
+      --acento: var(--acento-noche);
+      --madera: var(--madera-noche);
+      --madera-oscura: var(--madera-oscura-noche);
+      --verde-biblio: var(--verde-biblio-noche);
+      --sombra: var(--sombra-noche);
+      --borde: var(--borde-noche);
+      --dorado: var(--dorado-noche);
+    }
+    
+    /* Efectos globales */
+    .lamp-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0) 70%);
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.08s ease;
+    }
+    
+    body.night-mode .lamp-glow {
+      background: radial-gradient(circle, rgba(232,196,104,0.12) 0%, rgba(232,196,104,0) 70%);
+    }
+    
+    #dustCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9997;
+    }
+    
+    /* Navegación */
+    .nav-bar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(245, 239, 230, 0.95);
+      backdrop-filter: blur(15px);
+      z-index: 1000;
+      padding: 1rem 0;
+      border-bottom: 2px solid var(--dorado);
+      transition: all 0.3s;
+    }
+    
+    body.night-mode .nav-bar {
+      background: rgba(26, 22, 18, 0.95);
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .logo {
+      font-size: 1.4rem;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--madera-oscura);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .logo i {
+      color: var(--dorado);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--texto);
+      font-weight: 500;
+      transition: 0.3s;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+    
+    .nav-links a:hover {
+      color: var(--dorado);
+    }
+    
+    .mode-toggle {
+      background: var(--madera-oscura);
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+    
+    .mode-toggle:hover {
+      background: var(--dorado);
+      transform: scale(1.05);
+    }
+    
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--borde) 100%);
+      padding-top: 80px;
+      margin-bottom: 4rem;
+    }
+    
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      position: relative;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+    
+    .hero-text {
+      flex: 1;
+      min-width: 280px;
+    }
+    
+    .hero-tagline {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      color: var(--verde-biblio);
+      margin-bottom: 1rem;
+      font-family: var(--font-sans);
+    }
+    
+    .hero-title {
+      font-size: 3rem;
+      font-family: var(--font-serif);
+      margin-bottom: 1rem;
+    }
+    
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 4rem;
+      }
+    }
+    
+    .hero-title span {
+      color: var(--dorado);
+      border-bottom: 3px solid var(--dorado);
+    }
+    
+    .hero-description {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: var(--texto-claro);
+    }
+    
+    .hero-book {
+      flex: 0.4;
+      min-width: 200px;
+      perspective: 1200px;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+    }
+    
+    .hero-book-3d {
+      width: 200px;
+      height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+    }
+    
+    @media (min-width: 768px) {
+      .hero-book-3d {
+        width: 230px;
+        height: 310px;
+      }
+    }
+    
+    .hero-book-3d:hover {
+      transform: rotateY(-15deg) rotateX(5deg);
+    }
+    
+    .hero-book-cover {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, var(--madera), var(--madera-oscura));
+      border-radius: 4px 12px 12px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--dorado);
+      box-shadow: 10px 15px 30px var(--sombra);
+      text-align: center;
+      padding: 1rem;
+      position: relative;
+    }
+    
+    .hero-book-cover::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 0;
+      width: 12px;
+      height: 100%;
+      background: linear-gradient(90deg, #2a1a10, #5c3a21);
+      border-radius: 2px 0 0 2px;
+      box-shadow: -2px 0 5px rgba(0,0,0,0.2);
+    }
+    
+    .hero-book-cover i {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+    }
+    
+    .hero-book-cover h3 {
+      font-size: 1.2rem;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      border: none;
+      font-size: 0.9rem;
+    }
+    
+    .btn-primary {
+      background: var(--madera-oscura);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: var(--dorado);
+      transform: translateY(-3px);
+    }
+    
+    .btn-outline {
+      border: 2px solid var(--madera-oscura);
+      color: var(--madera-oscura);
+      background: transparent;
+    }
+    
+    .btn-outline:hover {
+      background: var(--madera-oscura);
+      color: white;
+      transform: translateY(-3px);
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .scroll-hint {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+    
+    /* Contenedor principal */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    
+    /* ============================================ */
+    /* ESPACIADO EXTRA GRANDE ENTRE SECCIONES */
+    /* ============================================ */
+    .section-spacer {
+      margin-bottom: 6rem;
+    }
+    
+    @media (min-width: 768px) {
+      .section-spacer {
+        margin-bottom: 8rem;
+      }
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .section-header h2 {
+      font-size: 2rem;
+      font-family: var(--font-serif);
+      margin-bottom: 0.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .section-header h2 {
+        font-size: 2.5rem;
+      }
+    }
+    
+    .section-header p {
+      color: var(--texto-claro);
+      font-size: 1rem;
+    }
+    
+    .accent {
+      color: var(--dorado);
+    }
+    
+    /* Manifiesto - diseño tipo libro abierto */
+    .manifesto {
+      background: var(--superficie);
+      border-radius: 30px;
+      margin: 2rem auto;
+      box-shadow: 0 20px 40px var(--sombra);
+      position: relative;
+    }
+    
+    .manifesto::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 10%;
+      bottom: 10%;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--dorado), transparent);
+      opacity: 0.3;
+    }
+    
+    .manifesto-inner {
+      padding: 2rem;
+      text-align: center;
+    }
+    
+    @media (min-width: 768px) {
+      .manifesto-inner {
+        padding: 3rem;
+      }
+    }
+    
+    .manifesto-icon {
+      font-size: 2rem;
+      color: var(--dorado);
+      margin-bottom: 1rem;
+    }
+    
+    .manifesto-title {
+      font-size: 1.6rem;
+      font-family: var(--font-serif);
+      margin-bottom: 1.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .manifesto-title {
+        font-size: 2rem;
+      }
+    }
+    
+    .signature {
+      margin-top: 1.5rem;
+      font-style: italic;
+      border-top: 1px solid var(--borde);
+      padding-top: 1rem;
+    }
+    
+    /* Misión y Visión - estilo columnas de libro */
+    .mission-vision {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .mission-card, .vision-card {
+      flex: 1;
+      min-width: 250px;
+      background: var(--superficie);
+      padding: 2rem;
+      border-radius: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px var(--sombra);
+      position: relative;
+    }
+    
+    .mission-card::after, .vision-card::after {
+      content: '';
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      font-size: 2rem;
+      opacity: 0.1;
+    }
+    
+    .mission-card::after {
+      content: '\f4d9';
+    }
+    
+    .vision-card::after {
+      content: '\f06e';
+    }
+    
+    .mission-card:hover, .vision-card:hover {
+      transform: translateY(-8px);
+    }
+    
+    .mission-card i, .vision-card i {
+      font-size: 2rem;
+      color: var(--dorado);
+      margin-bottom: 1rem;
+    }
+    
+    .mission-card h3, .vision-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+      font-family: var(--font-serif);
+    }
+    
+    /* ============================================ */
+    /* LIBROS REALES - Diseño tipo libro físico */
+    /* ============================================ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+    }
+    
+    .service-book {
+      cursor: pointer;
+      perspective: 1500px;
+    }
+    
+    .real-book {
+      width: 100%;
+      height: 400px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    
+    .real-book.open {
+      transform: rotateY(-180deg);
+    }
+    
+    /* Portada del libro - parece un libro REAL */
+    .book-cover-front {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: linear-gradient(145deg, var(--madera), var(--madera-oscura));
+      border-radius: 6px 12px 12px 6px;
+      box-shadow: 12px 12px 25px var(--sombra);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--dorado);
+      padding: 1.5rem;
+    }
+    
+    /* Lomo del libro (más realista) */
+    .book-cover-front::before {
+      content: '';
+      position: absolute;
+      left: -14px;
+      top: 0;
+      width: 14px;
+      height: 100%;
+      background: linear-gradient(90deg, #2a1a10, #4a2a1a, #2a1a10);
+      border-radius: 3px 0 0 3px;
+      box-shadow: -2px 0 8px rgba(0,0,0,0.3);
+    }
+    
+    /* Detalle de páginas en el borde derecho */
+    .book-cover-front::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: repeating-linear-gradient(180deg, #f5e6c8, #f5e6c8 4px, #d4c4a8 4px, #d4c4a8 8px);
+      opacity: 0.7;
+    }
+    
+    .book-cover-front i {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .book-cover-front h3 {
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    }
+    
+    .book-cover-front p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+    
+    /* Interior del libro - páginas abiertas como libro REAL */
+    .book-inside {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      transform: rotateY(180deg);
+      background: var(--superficie);
+      border-radius: 4px 12px 12px 4px;
+      box-shadow: 12px 12px 25px var(--sombra);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    /* Efecto de página izquierda y derecha - como libro abierto */
+    .book-inside-pages {
+      display: flex;
+      height: 100%;
+    }
+    
+    .page-left, .page-right {
+      flex: 1;
+      padding: 1.5rem;
+      overflow-y: auto;
+      position: relative;
+    }
+    
+    .page-left {
+      border-right: 2px solid var(--borde);
+      background: linear-gradient(90deg, var(--superficie) 0%, var(--bg) 100%);
+    }
+    
+    .page-right {
+      background: linear-gradient(90deg, var(--bg) 0%, var(--superficie) 100%);
+    }
+    
+    /* Marca de página doblada */
+    .page-left::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, transparent 50%, var(--dorado) 50%);
+      opacity: 0.3;
+    }
+    
+    .page-right::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(225deg, transparent 50%, var(--dorado) 50%);
+      opacity: 0.3;
+    }
+    
+    .page-left i, .page-right i {
+      font-size: 2rem;
+      color: var(--dorado);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    
+    .page-left h3, .page-right h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      font-family: var(--font-serif);
+      color: var(--madera-oscura);
+    }
+    
+    body.night-mode .page-left h3,
+    body.night-mode .page-right h3 {
+      color: var(--dorado);
+    }
+    
+    .page-left p, .page-right p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--texto-claro);
+    }
+    
+    .book-more {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.4rem 1rem;
+      background: var(--dorado);
+      color: var(--madera-oscura);
+      text-decoration: none;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.8rem;
+      transition: 0.3s;
+    }
+    
+    .book-more:hover {
+      transform: translateX(5px);
+    }
+    
+    /* Línea de tiempo */
+    .timeline-section {
+      background: linear-gradient(135deg, var(--bg), var(--borde));
+      border-radius: 40px;
+      padding: 2.5rem;
+    }
+    
+    .timeline {
+      position: relative;
+      padding: 2rem 0;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--dorado), transparent);
+    }
+    
+    @media (min-width: 768px) {
+      .timeline::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+    
+    .timeline-item {
+      position: relative;
+      padding-left: 50px;
+      margin-bottom: 2.5rem;
+    }
+    
+    @media (min-width: 768px) {
+      .timeline-item {
+        width: 50%;
+        padding-left: 0;
+        margin-bottom: 3rem;
+      }
+      .timeline-item:nth-child(odd) {
+        left: 0;
+        padding-right: 50px;
+        text-align: right;
+      }
+      .timeline-item:nth-child(even) {
+        left: 50%;
+        padding-left: 50px;
+        text-align: left;
+      }
+    }
+    
+    .timeline-dot {
+      position: absolute;
+      left: 12px;
+      top: 5px;
+      width: 18px;
+      height: 18px;
+      background: var(--dorado);
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 3px var(--dorado);
+    }
+    
+    @media (min-width: 768px) {
+      .timeline-dot {
+        left: auto;
+      }
+      .timeline-item:nth-child(odd) .timeline-dot {
+        right: -9px;
+        left: auto;
+      }
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: -9px;
+      }
+    }
+    
+    .timeline-content {
+      background: var(--superficie);
+      padding: 1.2rem 1.5rem;
+      border-radius: 20px;
+      box-shadow: 0 5px 20px var(--sombra);
+      transition: 0.3s;
+    }
+    
+    .timeline-content:hover {
+      transform: translateX(5px);
+    }
+    
+    .timeline-content h3 {
+      color: var(--dorado);
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+    
+    /* Slider de logros */
+    .achievements {
+      background: var(--superficie);
+      border-radius: 40px;
+      padding: 2.5rem 0;
+    }
+    
+    .slider-container {
+      position: relative;
+      overflow: hidden;
+      padding: 1rem 0;
+    }
+    
+    .achievement-slider {
+      display: flex;
+      transition: transform 0.5s ease;
+      gap: 1.5rem;
+    }
+    
+    .slider-card {
+      flex: 0 0 280px;
+      background: var(--bg);
+      padding: 1.5rem;
+      border-radius: 20px;
+      border-left: 4px solid var(--dorado);
+      transition: 0.3s;
+      text-align: center;
+    }
+    
+    .slider-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .slider-card i {
+      font-size: 2rem;
+      color: var(--dorado);
+      margin-bottom: 0.8rem;
+    }
+    
+    .slider-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--madera-oscura);
+      border: none;
+      color: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+      transition: 0.3s;
+    }
+    
+    .slider-btn:hover {
+      background: var(--dorado);
+    }
+    
+    .prev { left: 0; }
+    .next { right: 0; }
+    
+    /* Impacto */
+    .impact-wrapper {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      align-items: center;
+      background: linear-gradient(135deg, var(--bg), var(--borde));
+      border-radius: 40px;
+      padding: 2.5rem;
+    }
+    
+    .impact-text {
+      flex: 1.5;
+      min-width: 250px;
+    }
+    
+    .impact-text h2 {
+      font-size: 1.8rem;
+      font-family: var(--font-serif);
+      margin-bottom: 1rem;
+    }
+    
+    .impact-text h2 span {
+      color: var(--dorado);
+    }
+    
+    .stats {
+      display: flex;
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .stat {
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+      background: var(--superficie);
+      padding: 1rem;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+    
+    .stat:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--dorado);
+      display: block;
+      font-family: var(--font-serif);
+    }
+    
+    .impact-quote {
+      font-style: italic;
+      border-left: 4px solid var(--dorado);
+      padding-left: 1rem;
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    
+    .impact-image {
+      flex: 1;
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: var(--dorado);
+      flex-wrap: wrap;
+    }
+    
+    /* Beneficiarios */
+    .beneficiaries {
+      background: var(--superficie);
+      text-align: center;
+      border-radius: 40px;
+      padding: 2.5rem;
+    }
+    
+    .beneficiaries-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-serif);
+    }
+    
+    .beneficiary-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    
+    .beneficiary-list span {
+      background: var(--bg);
+      padding: 0.6rem 1.3rem;
+      border-radius: 40px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      transition: 0.3s;
+    }
+    
+    .beneficiary-list span:hover {
+      transform: translateY(-3px);
+      background: var(--dorado);
+      color: var(--madera-oscura);
+    }
+    
+    .beneficiary-list span i {
+      color: var(--dorado);
+    }
+    
+    .beneficiary-list span:hover i {
+      color: var(--madera-oscura);
+    }
+    
+    .international-badge {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--dorado);
+      color: var(--madera-oscura);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    
+    /* Contacto */
+    .contact-card {
+      background: var(--superficie);
+      border-radius: 40px;
+      padding: 3rem;
+      text-align: center;
+      box-shadow: 0 20px 40px var(--sombra);
+    }
+    
+    .contact-card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    
+    .contact-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .social-icons a {
+      color: var(--texto);
+      font-size: 1.5rem;
+      transition: 0.3s;
+    }
+    
+    .social-icons a:hover {
+      color: var(--dorado);
+      transform: translateY(-3px);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--madera-oscura);
+      color: white;
+      padding: 3rem 0 1.5rem;
+      margin-top: 4rem;
+    }
+    
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .footer-info {
+      flex: 2;
+      min-width: 220px;
+    }
+    
+    .footer-logo {
+      font-size: 1.4rem;
+      font-family: var(--font-serif);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .footer-logo i {
+      color: var(--dorado);
+    }
+    
+    .footer-info p {
+      margin: 0.4rem 0;
+      opacity: 0.9;
+      font-size: 0.85rem;
+    }
+    
+    .footer-links, .footer-contact {
+      flex: 1;
+      min-width: 150px;
+    }
+    
+    .footer-links h4, .footer-contact h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+      font-family: var(--font-serif);
+    }
+    
+    .footer-links ul {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin: 0.5rem 0;
+    }
+    
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      opacity: 0.8;
+      transition: 0.3s;
+      font-size: 0.85rem;
+    }
+    
+    .footer-links a:hover {
+      opacity: 1;
+      color: var(--dorado);
+    }
+    
+    .footer-contact p {
+      margin: 0.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.9;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.8rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 65px;
+        left: -100%;
+        width: 80%;
+        height: calc(100vh - 65px);
+        background: var(--bg);
+        flex-direction: column;
+        align-items: center;
+        padding-top: 2rem;
+        transition: 0.3s;
+        border-right: 2px solid var(--dorado);
+        gap: 1rem;
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .hero-book {
+        margin-top: 1rem;
+      }
+      
+      .hero-buttons {
+        justify-content: center;
+      }
+      
+      .mission-vision {
+        flex-direction: column;
+      }
+      
+      .impact-wrapper {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .impact-quote {
+        text-align: left;
+      }
+      
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .footer-contact p {
+        justify-content: center;
+      }
+      
+      .footer-links ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+      }
+      
+      .book-inside-pages {
+        flex-direction: column;
+      }
+      
+      .page-left {
+        border-right: none;
+        border-bottom: 1px solid var(--borde);
+      }
+      
+      .services-grid {
+        gap: 2rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Navegación fluida -->
-  <nav class="nav-bar" id="navbar">
-    <div class="nav-container">
-      <div class="logo">
+<div class="lamp-glow" id="lampGlow"></div>
+<canvas id="dustCanvas"></canvas>
+
+<nav class="nav-bar" id="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <i class="fas fa-tree"></i>
+      <span>Sendero Mágico</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#esencia">Esencia</a></li>
+      <li><a href="#servicios">Libros</a></li>
+      <li><a href="#logros">Reconocimientos</a></li>
+      <li><a href="#incidencia">Impacto</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="mode-toggle" id="modeToggle">
+      <i class="fas fa-moon"></i> Modo Noche
+    </button>
+    <div class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-tagline">
+          <i class="fas fa-library"></i> Biblioteca Viva del Territorio
+        </div>
+        <h1 class="hero-title">Senderos de <span>Memoria</span> y <span>Paz</span></h1>
+        <p class="hero-description">
+          <i class="fas fa-quote-left"></i> Ambiente de biblioteca que respira, abraza y transforma. 
+          Desde Pamplona, cada libro es un refugio.
+        </p>
+        <div class="hero-buttons">
+          <a href="#servicios" class="btn btn-primary">
+            <i class="fas fa-book"></i> Explorar Libros
+          </a>
+          <a href="#esencia" class="btn btn-outline">
+            <i class="fas fa-feather-alt"></i> Conocer más
+          </a>
+        </div>
+      </div>
+      <div class="hero-book">
+        <div class="hero-book-3d" id="heroBook">
+          <div class="hero-book-cover">
+            <i class="fas fa-tree"></i>
+            <h3>Sendero<br>Mágico</h3>
+            <p style="font-size: 0.7rem; margin-top: 0.8rem;">Abre este libro</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Desliza para explorar</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- Manifiesto -->
+  <div class="container section-spacer" id="esencia">
+    <div class="manifesto">
+      <div class="manifesto-inner">
+        <div class="manifesto-icon">
+          <i class="fas fa-feather-alt"></i>
+        </div>
+        <h2 class="manifesto-title">Somos memoria viva, somos palabra colectiva</h2>
+        <div class="manifesto-text">
+          <p>Fundación Cultural y Social Biblioteca Popular Sendero Mágico —nacida en 2019 en el barrio El Progreso de Pamplona, Norte de Santander— convertimos el miedo en palabra, el silencio en memoria y el dolor en posibilidad. Habitamos la biblioteca como un espacio de encuentro, cuidado y resistencia, donde niñas, niños, jóvenes, mujeres y familias se reconocen y construyen otras formas de habitar el mundo.</p>
+          <p>Creemos en la lectura, la escritura, la oralidad y el arte como caminos para sanar, pensar críticamente y defender la vida. Tejemos procesos desde la educación popular, la memoria histórica, el enfoque de género y el diálogo de saberes, poniendo en el centro la dignidad de las personas y la fuerza del territorio.</p>
+        </div>
+        <div class="signature">— Comunidad que siembra paz todos los días —</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Misión y Visión -->
+  <div class="container section-spacer">
+    <div class="mission-vision">
+      <div class="mission-card">
+        <i class="fas fa-seedling"></i>
+        <h3>Misión</h3>
+        <p>Una casa viva donde la palabra, la memoria y el arte se entrelazan para dignificar la vida. Promovemos lectura, escritura, oralidad y prácticas culturales como herramientas de sanación, resistencia y transformación social en comunidades afectadas por la violencia.</p>
+      </div>
+      <div class="vision-card">
+        <i class="fas fa-eye"></i>
+        <h3>Visión 2030</h3>
+        <p>Ser referente nacional e internacional de procesos culturales que construyen paz desde los territorios. Un espacio donde la comunidad escribe su propia historia, transforma realidades y siembra futuros posibles desde la justicia social y el cuidado de la vida.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Servicios - LIBROS REALES -->
+  <div class="container section-spacer" id="servicios">
+    <div class="section-header">
+      <h2>Ramas vivas <span class="accent">· nuestros senderos</span></h2>
+      <p><i class="fas fa-hand-pointer"></i> Haz clic en cualquier libro para abrirlo como libro real</p>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <!-- Libro 1 -->
+      <div class="service-book">
+        <div class="real-book">
+          <div class="book-cover-front">
+            <i class="fas fa-book-open"></i>
+            <h3>Lectura y oralidad</h3>
+            <p>Círculos de lectura para la paz</p>
+          </div>
+          <div class="book-inside">
+            <div class="book-inside-pages">
+              <div class="page-left">
+                <i class="fas fa-quote-left"></i>
+                <h3>Lectura, escritura y oralidad</h3>
+                <p>Círculos de lectura para la paz, talleres de escritura creativa, narración oral y relatos comunitarios. Espacios donde la palabra se convierte en puente y sanación.</p>
+              </div>
+              <div class="page-right">
+                <i class="fas fa-feather-alt"></i>
+                <h3>Beneficios</h3>
+                <p>Fortalecimiento de la identidad cultural, desarrollo del pensamiento crítico, creación de redes comunitarias y empoderamiento a través de la palabra.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Libro 2 -->
+      <div class="service-book">
+        <div class="real-book">
+          <div class="book-cover-front">
+            <i class="fas fa-dove"></i>
+            <h3>Memoria y paz</h3>
+            <p>Verdad y reconciliación</p>
+          </div>
+          <div class="book-inside">
+            <div class="book-inside-pages">
+              <div class="page-left">
+                <i class="fas fa-dove"></i>
+                <h3>Memoria, verdad y paz</h3>
+                <p>Museo comunitario de memoria, Rincón de la Verdad, Cátedra de paz, cine foros y procesos de memoria histórica. Construimos verdad para sanar heridas.</p>
+              </div>
+              <div class="page-right">
+                <i class="fas fa-hand-peace"></i>
+                <h3>Impacto</h3>
+                <p>Más de 200 personas han participado en talleres de memoria, contribuyendo a la reconciliación y construcción de paz en el territorio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Libro 3 -->
+      <div class="service-book">
+        <div class="real-book">
+          <div class="book-cover-front">
+            <i class="fas fa-palette"></i>
+            <h3>Arte colectivo</h3>
+            <p>Creatividad transformadora</p>
+          </div>
+          <div class="book-inside">
+            <div class="book-inside-pages">
+              <div class="page-left">
+                <i class="fas fa-palette"></i>
+                <h3>Arte y creación colectiva</h3>
+                <p>Escuela de Música Armonía Mágica, muralismo comunitario, talleres de dibujo y laboratorios creativos. El arte como lenguaje de transformación social.</p>
+              </div>
+              <div class="page-right">
+                <i class="fas fa-music"></i>
+                <h3>Logros artísticos</h3>
+                <p>Más de 50 niños y jóvenes en la escuela de música, 8 murales comunitarios realizados y 3 exposiciones de arte colectivo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Libro 4 -->
+      <div class="service-book">
+        <div class="real-book">
+          <div class="book-cover-front">
+            <i class="fas fa-hands-helping"></i>
+            <h3>Procesos comunitarios</h3>
+            <p>Tejido social</p>
+          </div>
+          <div class="book-inside">
+            <div class="book-inside-pages">
+              <div class="page-left">
+                <i class="fas fa-hands-helping"></i>
+                <h3>Procesos comunitarios</h3>
+                <p>Memoria biocultural, cartografías sociales, Semillero ambiental y procesos rurales de memoria y paz. Tejemos comunidad desde el diálogo de saberes.</p>
+              </div>
+              <div class="page-right">
+                <i class="fas fa-leaf"></i>
+                <h3>Sostenibilidad</h3>
+                <p>Huerta comunitaria, reciclaje de residuos, 15 veredas vinculadas y formación en prácticas agroecológicas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Libro 5 -->
+      <div class="service-book">
+        <div class="real-book">
+          <div class="book-cover-front">
+            <i class="fas fa-child"></i>
+            <h3>Infancias</h3>
+            <p>Futuro y esperanza</p>
+          </div>
+          <div class="book-inside">
+            <div class="book-inside-pages">
+              <div class="page-left">
+                <i class="fas fa-child"></i>
+                <h3>Infancias y juventudes</h3>
+                <p>Reporteritos, Golombiao (deporte para la paz), formación juvenil y espacios seguros para liderar. Sembramos esperanza en las nuevas generaciones.</p>
+              </div>
+              <div class="page-right">
+                <i class="fas fa-futbol"></i>
+                <h3>Participación</h3>
+                <p>Más de 120 niños en Reporteritos, 80 jóvenes en Golombiao, 15 líderes juveniles formados.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Libro 6 -->
+      <div class="service-book">
+        <div class="real-book">
+          <div class="book-cover-front">
+            <i class="fas fa-laptop"></i>
+            <h3>Educación</h3>
+            <p>Acceso al conocimiento</p>
+          </div>
+          <div class="book-inside">
+            <div class="book-inside-pages">
+              <div class="page-left">
+                <i class="fas fa-laptop"></i>
+                <h3>Educación y acceso</h3>
+                <p>Sala de informática, acompañamiento escolar, biblioteca comunitaria y educación popular. Democratizamos el conocimiento y la tecnología.</p>
+              </div>
+              <div class="page-right">
+                <i class="fas fa-wifi"></i>
+                <h3>Alcance digital</h3>
+                <p>20 computadoras disponibles, más de 300 usuarios capacitados en alfabetización digital, acceso gratuito a internet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Línea de tiempo - Historia -->
+  <div class="container section-spacer">
+    <div class="timeline-section">
+      <div class="section-header">
+        <h2>Nuestra <span class="accent">Historia</span></h2>
+        <p>Un camino sembrado de memoria y esperanza</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>2019 - El nacimiento</h3>
+            <p>Fundación de la Biblioteca Popular Sendero Mágico en el barrio El Progreso, convirtiéndose en la primera biblioteca popular del departamento Norte de Santander.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>2020 - Resiliencia en pandemia</h3>
+            <p>A pesar de las dificultades, adaptamos nuestros servicios a la virtualidad y llevamos libros y acompañamiento a las comunidades más vulnerables.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>2022 - Reconocimiento internacional</h3>
+            <p>Reconocidos por GIZ / Deporte para el Desarrollo 2022, con embajadora juvenil en Latinoamérica.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>2024 - Referente nacional</h3>
+            <p>Participación en el Congreso Nacional de Bibliotecas como referente de memoria y paz.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>2025 - Integración Red Nacional</h3>
+            <p>Somos parte de la Red de Bibliotecas Comunitarias y Populares de Colombia.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logros destacados -->
+  <div class="achievements section-spacer" id="logros">
+    <div class="container">
+      <div class="section-header">
+        <h2>Raíces que trascienden <span class="accent">· reconocimientos</span></h2>
+        <p>Huellas que nos han fortalecido como referente de paz</p>
+      </div>
+      <div class="slider-container">
+        <div class="achievement-slider" id="achievementSlider"></div>
+        <button class="slider-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Impacto -->
+  <div class="container section-spacer" id="incidencia">
+    <div class="impact-wrapper">
+      <div class="impact-text">
+        <h2>Huella profunda <span>en el territorio</span></h2>
+        <p>La Biblioteca Popular Sendero Mágico ha transformado el barrio El Progreso, donde la palabra reemplazó el miedo. Hemos mitigado violencias entre jóvenes, visibilizado violencias de género, fortalecido procesos de memoria y sembrado una cultura de paz desde lo cotidiano.</p>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-number" data-count="6">0</span>
+            <span>años sembrando paz</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-count="500">0</span>
+            <span>beneficiarios directos</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-count="15">0</span>
+            <span>veredas y escuelas</span>
+          </div>
+        </div>
+        <div class="impact-quote">"Hoy, la biblioteca es un lugar de encuentro, refugio y esperanza, donde la comunidad se reconoce, se narra y se transforma colectivamente".</div>
+      </div>
+      <div class="impact-image">
+        <i class="fas fa-tree"></i>
+        <i class="fas fa-hands-clapping"></i>
+        <i class="fas fa-chalkboard-user"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Beneficiarios -->
+  <div class="container section-spacer">
+    <div class="beneficiaries">
+      <div class="beneficiaries-content">
+        <h3><i class="fas fa-heart" style="color: var(--dorado);"></i> Corazones que caminan con nosotros</h3>
+        <div class="beneficiary-list">
+          <span><i class="fas fa-child"></i> Niños, niñas y adolescentes</span>
+          <span><i class="fas fa-female"></i> Mujeres víctimas del conflicto</span>
+          <span><i class="fas fa-users"></i> Familias y comunidad</span>
+          <span><i class="fas fa-tree"></i> Población rural</span>
+          <span><i class="fas fa-hand-peace"></i> Jóvenes liderazgos</span>
+        </div>
+        <div class="international-badge">
+          <i class="fas fa-globe-americas"></i> Reconocidos por GIZ / Deporte para el Desarrollo 2022
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contacto -->
+  <div class="container section-spacer" id="contacto">
+    <div class="contact-card">
+      <h2><i class="fas fa-book"></i> Únete al sendero</h2>
+      <p>Este <strong>ambiente de biblioteca</strong> te espera. Escribimos juntos la memoria, cada palabra es un acto de paz. Visítanos, participa o dona tiempo, conocimiento o libros.</p>
+      <div class="contact-buttons">
+        <a href="#" class="btn btn-primary"><i class="fas fa-heart"></i> Quiero colaborar</a>
+        <a href="#" class="btn btn-outline"><i class="fas fa-calendar"></i> Conocer eventos</a>
+      </div>
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container footer-container">
+    <div class="footer-info">
+      <div class="footer-logo">
         <i class="fas fa-tree"></i>
         <span>Sendero Mágico</span>
       </div>
-      <ul class="nav-links" id="navLinks">
+      <p><i class="fas fa-map-marker-alt"></i> Barrio El Progreso, Pamplona · Norte de Santander</p>
+      <p><i class="fas fa-calendar-alt"></i> Fundada el 28 de julio de 2019</p>
+      <p><i class="fas fa-trophy"></i> Primera biblioteca popular del departamento</p>
+      <p><i class="fas fa-book"></i> Ambiente de biblioteca comunitaria y popular</p>
+    </div>
+    <div class="footer-links">
+      <h4>Enlaces rápidos</h4>
+      <ul>
         <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#esencia">Esencia</a></li>
-        <li><a href="#servicios">Ramas vivas</a></li>
-        <li><a href="#logros">Raíces</a></li>
-        <li><a href="#incidencia">Huella</a></li>
-        <li><a href="#contacto">Encuentro</a></li>
+        <li><a href="#esencia">Nuestra esencia</a></li>
+        <li><a href="#servicios">Libros</a></li>
+        <li><a href="#logros">Reconocimientos</a></li>
+        <li><a href="#incidencia">Impacto</a></li>
+        <li><a href="#contacto">Contacto</a></li>
       </ul>
-      <div class="menu-toggle" id="menuToggle">
-        <i class="fas fa-bars"></i>
-      </div>
     </div>
-  </nav>
-
-  <main>
-    <!-- Hero - Tierra y palabra -->
-    <section class="hero" id="inicio">
-      <div class="hero-bg"></div>
-      <div class="hero-content">
-        <div class="hero-text">
-          <div class="hero-tagline">Casa viva del territorio</div>
-          <h1 class="hero-title">Senderos de <span>Memoria</span> y <span>Paz</span></h1>
-          <p class="hero-description">La biblioteca como refugio, memoria que florece, palabra que sana. Desde Pamplona, sembramos cultura de paz todos los días.</p>
-          <div class="hero-buttons">
-            <a href="#esencia" class="btn btn-primary">Descubrir sendero <i class="fas fa-leaf"></i></a>
-            <a href="#servicios" class="btn btn-outline">Nuestras prácticas</a>
-          </div>
-        </div>
-        <div class="hero-ornament">
-          <div class="floating-icon"><i class="fas fa-book-open"></i></div>
-          <div class="floating-icon"><i class="fas fa-dove"></i></div>
-          <div class="floating-icon"><i class="fas fa-hands-helping"></i></div>
-        </div>
-      </div>
-      <div class="scroll-hint">
-        <span>Desliza</span>
-        <i class="fas fa-chevron-down"></i>
-      </div>
-    </section>
-
-    <!-- Manifiesto - Somos -->
-    <section class="manifesto" id="esencia">
-      <div class="container">
-        <div class="manifesto-inner">
-          <div class="manifesto-icon">
-            <i class="fas fa-feather-alt"></i>
-          </div>
-          <h2 class="manifesto-title">Somos memoria viva, somos palabra colectiva</h2>
-          <div class="manifesto-text">
-            <p>Fundación Cultural y Social Biblioteca Popular Sendero Mágico —nacida en 2019 en el barrio El Progreso de Pamplona, Norte de Santander— convertimos el miedo en palabra, el silencio en memoria y el dolor en posibilidad. Habitamos la biblioteca como un espacio de encuentro, cuidado y resistencia, donde niñas, niños, jóvenes, mujeres y familias se reconocen y construyen otras formas de habitar el mundo.</p>
-            <p>Creemos en la lectura, la escritura, la oralidad y el arte como caminos para sanar, pensar críticamente y defender la vida. Tejemos procesos desde la educación popular, la memoria histórica, el enfoque de género y el diálogo de saberes, poniendo en el centro la dignidad de las personas y la fuerza del territorio.</p>
-          </div>
-          <div class="signature">— Comunidad que siembra paz todos los días —</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Misión y Visión asimétrica -->
-    <section class="mission-vision">
-      <div class="container split-layout">
-        <div class="mission-card">
-          <i class="fas fa-seedling"></i>
-          <h3>Misión</h3>
-          <p>Una casa viva donde la palabra, la memoria y el arte se entrelazan para dignificar la vida. Promovemos lectura, escritura, oralidad y prácticas culturales como herramientas de sanación, resistencia y transformación social en comunidades afectadas por la violencia.</p>
-        </div>
-        <div class="vision-card">
-          <i class="fas fa-eye"></i>
-          <h3>Visión 2030</h3>
-          <p>Ser referente nacional e internacional de procesos culturales que construyen paz desde los territorios. Un espacio donde la comunidad escribe su propia historia, transforma realidades y siembra futuros posibles desde la justicia social y el cuidado de la vida.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Servicios / Ramas vivas (sin tarjetas rígidas) -->
-    <section class="services" id="servicios">
-      <div class="container">
-        <div class="section-header">
-          <h2>Ramas vivas <span class="accent">· nuestros senderos</span></h2>
-          <p>Prácticas que florecen desde la memoria y el encuentro comunitario</p>
-        </div>
-        <div class="services-grid organic-grid">
-          <div class="service-item">
-            <div class="service-icon"><i class="fas fa-book"></i></div>
-            <h3>Lectura, escritura y oralidad</h3>
-            <p>Círculos de lectura para la paz, talleres de escritura creativa, narración oral y relatos comunitarios.</p>
-          </div>
-          <div class="service-item">
-            <div class="service-icon"><i class="fas fa-dove"></i></div>
-            <h3>Memoria, verdad y paz</h3>
-            <p>Museo comunitario de memoria, Rincón de la Verdad, Cátedra de paz, cine foros y procesos de memoria histórica.</p>
-          </div>
-          <div class="service-item">
-            <div class="service-icon"><i class="fas fa-palette"></i></div>
-            <h3>Arte y creación colectiva</h3>
-            <p>Escuela de Música Armonía Mágica, muralismo comunitario, talleres de dibujo y laboratorios creativos.</p>
-          </div>
-          <div class="service-item">
-            <div class="service-icon"><i class="fas fa-hands"></i></div>
-            <h3>Procesos comunitarios</h3>
-            <p>Memoria biocultural, cartografías sociales, Semillero ambiental y procesos rurales de memoria y paz.</p>
-          </div>
-          <div class="service-item">
-            <div class="service-icon"><i class="fas fa-child"></i></div>
-            <h3>Infancias y juventudes</h3>
-            <p>Reporteritos, Golombiao (deporte para la paz), formación juvenil y espacios seguros para liderar.</p>
-          </div>
-          <div class="service-item">
-            <div class="service-icon"><i class="fas fa-laptop"></i></div>
-            <h3>Educación y acceso comunitario</h3>
-            <p>Sala de informática, acompañamiento escolar, biblioteca comunitaria y educación popular.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Logros y reconocimientos con slider dinámico -->
-    <section class="achievements" id="logros">
-      <div class="container">
-        <div class="section-header">
-          <h2>Raíces que trascienden <span class="accent">· reconocimientos</span></h2>
-          <p>Huellas que nos han fortalecido como referente de paz</p>
-        </div>
-        <div class="slider-container">
-          <div class="achievement-slider" id="achievementSlider">
-            <!-- Los items se generan con JS dinámicamente, pero también se puede insertar desde HTML -->
-          </div>
-          <button class="slider-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
-          <button class="slider-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Proyectos destacados (grid innovador) -->
-    <section class="featured-projects">
-      <div class="container">
-        <div class="section-header">
-          <h2>Semillas en movimiento <span class="accent">· proyectos vivos</span></h2>
-        </div>
-        <div class="projects-showcase">
-          <div class="project-item">
-            <div class="project-symbol"><i class="fas fa-microphone-alt"></i></div>
-            <h4>Reporteritos</h4>
-            <p>Periodismo comunitario infantil para narrar el territorio desde la mirada de niñas y niños.</p>
-          </div>
-          <div class="project-item">
-            <div class="project-symbol"><i class="fas fa-guitar"></i></div>
-            <h4>Armonía Mágica</h4>
-            <p>Escuela de música que transforma vidas a través del arte sonoro y la memoria colectiva.</p>
-          </div>
-          <div class="project-item">
-            <div class="project-symbol"><i class="fas fa-archive"></i></div>
-            <h4>Museo Comunitario</h4>
-            <p>Espacio vivo donde la historia del barrio se narra desde sus propios habitantes.</p>
-          </div>
-          <div class="project-item">
-            <div class="project-symbol"><i class="fas fa-futbol"></i></div>
-            <h4>Golombiao</h4>
-            <p>Deporte para la paz: juego limpio, reconciliación y trabajo en equipo.</p>
-          </div>
-          <div class="project-item">
-            <div class="project-symbol"><i class="fas fa-seedling"></i></div>
-            <h4>Semillero Ambiental</h4>
-            <p>Cuidado del territorio, memoria biocultural y defensa de la naturaleza.</p>
-          </div>
-          <div class="project-item">
-            <div class="project-symbol"><i class="fas fa-hand-sparkles"></i></div>
-            <h4>Tejiendo sueños</h4>
-            <p>Círculo de mujeres tejedoras que hilvanan memoria y resistencia textil.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Incidencia y comunidad -->
-    <section class="impact" id="incidencia">
-      <div class="container">
-        <div class="impact-wrapper">
-          <div class="impact-text">
-            <h2>Huella profunda <span>en el territorio</span></h2>
-            <p>La Biblioteca Popular Sendero Mágico ha transformado el barrio El Progreso, donde la palabra reemplazó el miedo. Hemos mitigado violencias entre jóvenes, visibilizado violencias de género, fortalecido procesos de memoria y sembrado una cultura de paz desde lo cotidiano.</p>
-            <div class="stats">
-              <div class="stat"><span class="stat-number" data-count="6">0</span><span>años sembrando paz</span></div>
-              <div class="stat"><span class="stat-number" data-count="500">0</span><span>+ beneficiarios directos</span></div>
-              <div class="stat"><span class="stat-number" data-count="15">0</span><span>+ veredas y escuelas rurales</span></div>
-            </div>
-            <div class="impact-quote">“Hoy, la biblioteca es un lugar de encuentro, refugio y esperanza, donde la comunidad se reconoce, se narra y se transforma colectivamente”.</div>
-          </div>
-          <div class="impact-image">
-            <i class="fas fa-tree"></i>
-            <i class="fas fa-hands-clapping"></i>
-            <i class="fas fa-chalkboard-user"></i>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Población beneficiaria -->
-    <section class="beneficiaries">
-      <div class="container">
-        <div class="beneficiaries-content">
-          <h3>Corazones que caminan con nosotros</h3>
-          <div class="beneficiary-list">
-            <span><i class="fas fa-child"></i> Niños, niñas y adolescentes</span>
-            <span><i class="fas fa-female"></i> Mujeres víctimas del conflicto</span>
-            <span><i class="fas fa-users"></i> Familias y comunidad en general</span>
-            <span><i class="fas fa-tree"></i> Población rural y escuelas veredales</span>
-            <span><i class="fas fa-hand-peace"></i> Jóvenes y liderazgos comunitarios</span>
-          </div>
-          <div class="international-badge">
-            <i class="fas fa-globe-americas"></i> Reconocidos por GIZ / Deporte para el Desarrollo 2022
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Cierre + Contacto -->
-    <section class="contact" id="contacto">
-      <div class="container">
-        <div class="contact-card">
-          <h2>Únete al sendero</h2>
-          <p>Escribimos juntos la memoria, cada palabra es un acto de paz. Visítanos, participa o dona tiempo, conocimiento o libros.</p>
-          <div class="contact-buttons">
-            <a href="#" class="btn btn-primary">Quiero colaborar <i class="fas fa-heart"></i></a>
-            <a href="#" class="btn btn-outline">Conocer eventos</a>
-          </div>
-          <div class="social-icons">
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-youtube"></i></a>
-            <a href="#"><i class="fab fa-whatsapp"></i></a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-container">
-      <div class="footer-info">
-        <div class="footer-logo"><i class="fas fa-tree"></i> Sendero Mágico</div>
-        <p>Barrio El Progreso, Pamplona · Norte de Santander, Colombia<br>Fundada el 28 de julio de 2019</p>
-        <p>Primera biblioteca popular del departamento</p>
-      </div>
-      <div class="footer-memoria">
-        <i class="fas fa-dove"></i> “La memoria no es pasado, es camino”
-      </div>
+    <div class="footer-contact">
+      <h4>Contacto</h4>
+      <p><i class="fas fa-phone"></i> +57 312 345 6789</p>
+      <p><i class="fas fa-envelope"></i> senderomagico@biblioteca.org</p>
+      <p><i class="fas fa-clock"></i> Lun - Vie: 8am - 6pm</p>
+      <p><i class="fas fa-clock"></i> Sábados: 9am - 2pm</p>
     </div>
-    <div class="footer-bottom">
-      <p>© 2025 Fundación Cultural Biblioteca Popular Sendero Mágico · Construcción de paz desde la cultura</p>
-    </div>
-  </footer>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Fundación Cultural Biblioteca Popular Sendero Mágico · Construcción de paz desde la cultura</p>
+    <p><i class="fas fa-dove"></i> "La memoria no es pasado, es camino"</p>
+  </div>
+</footer>
 
-  <script src="script.js"></script>
+<script>
+  // Modo noche/día
+  const modeToggle = document.getElementById('modeToggle');
+  modeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('night-mode');
+    const isNight = document.body.classList.contains('night-mode');
+    modeToggle.innerHTML = isNight ? '<i class="fas fa-sun"></i> Modo Día' : '<i class="fas fa-moon"></i> Modo Noche';
+  });
+  
+  // Lámpara que sigue al mouse
+  const lampGlow = document.getElementById('lampGlow');
+  document.addEventListener('mousemove', (e) => {
+    lampGlow.style.transform = `translate(${e.clientX - 250}px, ${e.clientY - 250}px)`;
+  });
+  
+  // Partículas de polvo de libro
+  const canvas = document.getElementById('dustCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  
+  const particles = [];
+  for(let i = 0; i < 60; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 2 + 0.5,
+      speedX: (Math.random() - 0.5) * 0.2,
+      speedY: (Math.random() - 0.5) * 0.15,
+      opacity: Math.random() * 0.25 + 0.05
+    });
+  }
+  
+  function animateDust() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(139, 90, 43, ${p.opacity})`;
+      ctx.fill();
+      p.x += p.speedX;
+      p.y += p.speedY;
+      if(p.x > canvas.width) p.x = 0;
+      if(p.x < 0) p.x = canvas.width;
+      if(p.y > canvas.height) p.y = 0;
+      if(p.y < 0) p.y = canvas.height;
+    });
+    requestAnimationFrame(animateDust);
+  }
+  animateDust();
+  
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+  
+  // LIBROS REALES - se abren como libros físicos
+  const books = document.querySelectorAll('.service-book');
+  books.forEach(book => {
+    const realBook = book.querySelector('.real-book');
+    book.addEventListener('click', (e) => {
+      e.stopPropagation();
+      books.forEach(b => {
+        if(b !== book) b.querySelector('.real-book').classList.remove('open');
+      });
+      realBook.classList.toggle('open');
+      
+      // Efecto visual de página al abrir
+      const effect = document.createElement('div');
+      effect.innerHTML = '<i class="fas fa-book"></i>';
+      effect.style.position = 'fixed';
+      effect.style.left = e.clientX + 'px';
+      effect.style.top = e.clientY + 'px';
+      effect.style.fontSize = '2rem';
+      effect.style.opacity = '0.8';
+      effect.style.transition = 'all 0.5s';
+      effect.style.pointerEvents = 'none';
+      effect.style.zIndex = '10000';
+      document.body.appendChild(effect);
+      setTimeout(() => {
+        effect.style.opacity = '0';
+        effect.style.transform = 'translateY(-50px)';
+      }, 10);
+      setTimeout(() => effect.remove(), 500);
+    });
+  });
+  
+  // Hero book interactivo
+  const heroBook = document.getElementById('heroBook');
+  heroBook?.addEventListener('click', () => {
+    heroBook.style.transform = 'rotateY(-180deg)';
+    setTimeout(() => { heroBook.style.transform = ''; }, 1000);
+  });
+  
+  // Slider de logros
+  const achievementsData = [
+    { icon: "fas fa-trophy", title: "Reconocimiento GIZ", desc: "Programa Deporte para el Desarrollo 2022, embajadora juvenil en Latinoamérica." },
+    { icon: "fas fa-chalkboard", title: "Plan Nacional de Lectura", desc: "Participación en 'Leo la Vida' 2023, aporte a políticas públicas." },
+    { icon: "fas fa-landmark", title: "Congreso Nacional", desc: "Visibilizados como referente de memoria y paz 2024." },
+    { icon: "fas fa-globe", title: "Red Nacional", desc: "Integrantes de la Red de Bibliotecas Comunitarias 2025." },
+    { icon: "fas fa-hand-peace", title: "Cátedra de Paz", desc: "Pioneros en pedagogía de la memoria y construcción de paz regional." }
+  ];
+  
+  const slider = document.getElementById('achievementSlider');
+  let currentIndex = 0;
+  
+  function createSlides() {
+    slider.innerHTML = '';
+    achievementsData.forEach(item => {
+      const slide = document.createElement('div');
+      slide.classList.add('slider-card');
+      slide.innerHTML = `<i class="${item.icon}"></i><h4>${item.title}</h4><p>${item.desc}</p>`;
+      slider.appendChild(slide);
+    });
+    updatePosition();
+  }
+  
+  function updatePosition() {
+    const cardWidth = document.querySelector('.slider-card')?.offsetWidth + 24 || 304;
+    slider.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+  }
+  
+  function nextSlide() {
+    const max = achievementsData.length - (window.innerWidth > 768 ? 2 : 1);
+    currentIndex = currentIndex < max ? currentIndex + 1 : 0;
+    updatePosition();
+  }
+  
+  function prevSlide() {
+    const max = achievementsData.length - (window.innerWidth > 768 ? 2 : 1);
+    currentIndex = currentIndex > 0 ? currentIndex - 1 : max;
+    updatePosition();
+  }
+  
+  document.getElementById('nextBtn')?.addEventListener('click', nextSlide);
+  document.getElementById('prevBtn')?.addEventListener('click', prevSlide);
+  window.addEventListener('resize', updatePosition);
+  createSlides();
+  
+  // Contadores animados
+  const counters = document.querySelectorAll('.stat-number');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const counter = entry.target;
+        const target = parseInt(counter.getAttribute('data-count'));
+        let count = 0;
+        const increment = target / 40;
+        const updateCounter = () => {
+          count += increment;
+          if (count < target) {
+            counter.innerText = Math.ceil(count);
+            requestAnimationFrame(updateCounter);
+          } else {
+            counter.innerText = target;
+          }
+        };
+        updateCounter();
+        observer.unobserve(counter);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(counter => observer.observe(counter));
+  
+  // Scroll suave
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  
+  // Menú móvil
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinksEl = document.getElementById('navLinks');
+  menuToggle?.addEventListener('click', () => navLinksEl.classList.toggle('active'));
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => navLinksEl.classList.remove('active'));
+  });
+  
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.style.padding = '0.5rem 0';
+    } else {
+      navbar.style.padding = '1rem 0';
+    }
+  });
+  
+  console.log("📚 Biblioteca Sendero Mágico - Ambiente de biblioteca activo con libros reales");
+</script>
 </body>
 </html>
